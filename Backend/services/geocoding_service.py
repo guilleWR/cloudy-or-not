@@ -14,23 +14,24 @@ class GeocodingService:
 
         if not dic.get("results"):
             cities = []
+            print("a")
         else :
-            cities = self._search_cities(self.MAX_NUMBER_CITIES, dic)
+            print("b")
+            cities = self._search_cities(self.MAX_NUMBER_CITIES, dic.get("results"))
         
         return {'cities': cities}
 
 
-    def _search_cities(self, max_cities: int, dic: dict) -> list:
+    def _search_cities(self, max_cities: int, cities: list) -> list:
         counter = 0
-        cities = []
-
-        for city in dic.get("results"):
-            cities.append(self._filter_city(city))
+        results = []
+        for city in cities:
+            results.append(self._filter_city(city))
             counter+=1
             if counter == max_cities:
                 break
 
-        return cities
+        return results
 
     def _filter_city(self, city: dict) -> dict:
         filtered_city = {
