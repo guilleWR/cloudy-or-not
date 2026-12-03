@@ -1,13 +1,31 @@
 import httpx
+from exceptions.cityNotFoundException import CityNotFoundError
 
 class GeocodingService:
 
     MAX_NUMBER_CITIES = 5
 
+
     def __init__(self, url):
         self.geocoding_url = url
 
+    # Puede devolver un 400 location not found
+    # si el id es demasiado largo --> Value was not of type 'Int32'
+    def get_city_by_id(self, id: int):
+        url = self.geocoding_url + "get"
+        params = {'id': id}
+        resp = httpx.get(url, params=params)
+        city = resp.json()
+        
+        if not city.get("name"):
+            raise CityNotFoundError("City not found")
+
+        return city
+        
+    
+
     def get_cities(self, city: str) -> dict:
+        self.geocoding_url += "search" # Hay que mejorra esto en una variable o algo
         params = {'name': city}
         resp = httpx.get(self.geocoding_url, params=params)
         dic = resp.json()
