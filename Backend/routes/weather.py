@@ -39,6 +39,8 @@ def get_weather_by_city_id(
     except CityNotFoundError as e:
         raise HTTPException(status_code=404, detail=str(e))
 
-    return city
+    latitude, longitude = geocoding_service.get_latitude_longitude(city)
+
+    return weather_service.get_weather_information(latitude, longitude)
         
     # si existe obtener su lat y long y pasarlo a weather service

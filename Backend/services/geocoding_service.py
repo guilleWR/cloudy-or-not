@@ -16,12 +16,16 @@ class GeocodingService:
         params = {'id': id}
         resp = httpx.get(url, params=params)
         city = resp.json()
-        
+
         if not city.get("name"):
             raise CityNotFoundError("City not found")
 
         return city
-        
+
+    def get_latitude_longitude(seld, city: dict) -> tuple[float, float]:
+        latitude = city.get("latitude")
+        longitude = city.get("longitude")
+        return latitude, longitude
     
 
     def get_cities(self, city: str) -> dict:
@@ -32,9 +36,7 @@ class GeocodingService:
 
         if not dic.get("results"):
             cities = []
-            print("a")
         else :
-            print("b")
             cities = self._search_cities(self.MAX_NUMBER_CITIES, dic.get("results"))
         
         return {'cities': cities}
@@ -59,7 +61,7 @@ class GeocodingService:
             'latitude': city.get("latitude"),
             'longitude': city.get("longitude")
         }
-        # If a region exists we add it. (this is optional)
+        # If a region exists we add it
         if city.get("admin1"): 
             filtered_city["region"] = city.get("admin1")
 
